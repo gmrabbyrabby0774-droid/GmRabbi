@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gm Rabby · futuristic portfolio</title>
+  <!-- clean, premium fonts & icons (no UI frameworks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* style.css – fully premium, dark glassmorphism + neumorphism blend */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #0b0c10;
+      background-image: radial-gradient(circle at 30% 10%, rgba(45, 140, 255, 0.08) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(200, 70, 255, 0.06) 0%, transparent 35%);
+      font-family: 'Inter', sans-serif;
+      color: #eaeef2;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== GLOBAL & UTILITY ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    /* ===== LOADING INTRO (PREMIUM ANIMATION) ===== */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0a0c12;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.8s;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-content {
+      text-align: center;
+    }
+    .loader-name {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #a0b8ff, #d6a4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: pulseGlow 1.8s infinite alternate;
+      text-shadow: 0 0 30px rgba(150,100,255,0.5);
+    }
+    .loader-sub {
+      color: #8a94a6;
+      font-weight: 300;
+      letter-spacing: 0.6em;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.3s forwards;
+    }
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 20px rgba(90, 140, 255, 0.3); }
+      100% { text-shadow: 0 0 50px rgba(180, 130, 255, 0.8); }
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 0.7; transform: translateY(0); }
+    }
+
+    /* ===== CUSTOM CURSOR HOVER EFFECT (glow / magnetic vibe) ===== */
+    .cursor-glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle at center, rgba(100, 160, 255, 0.15), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999;
+      mix-blend-mode: screen;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+      opacity: 0.5;
+    }
+
+    /* ===== TYPOGRAPHY & LINKS ===== */
+    h1, h2, h3 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 2.5rem;
+      background: linear-gradient(145deg, #ffffff, #b0c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      letter-spacing: -0.02em;
+    }
+    .section-subhead {
+      font-size: 1.1rem;
+      color: #8d9ab5;
+      margin-top: -1.5rem;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    /* ===== BUTTONS (ripple ready + glow) ===== */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      margin-right: 1rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background: rgba(20, 30, 45, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 0 1px rgba(120, 180, 255, 0.2);
+      color: white;
+    }
+    .btn-primary:hover {
+      border-color: #6ea8ff;
+      box-shadow: 0 0 25px #3d7eff66, 0 8px 25px rgba(0,20,50,0.5);
+      background: rgba(30, 50, 80, 0.6);
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #f0f4ff;
+    }
+    .btn-outline:hover {
+      border-color: #b0a0ff;
+      background: rgba(255,255,255,0.02);
+      box-shadow: 0 0 30px rgba(150,100,255,0.3);
+      transform: translateY(-3px);
+    }
+
+    /* ripple (js) */
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.7), rgba(180,220,255,0.3));
+      transform: scale(0);
+      animation: rippleAnim 0.8s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* ===== GLASS CARD BASE ===== */
+    .glass-card {
+      background: rgba(18, 25, 40, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.08);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .glass-card:hover {
+      border-color: rgba(130, 180, 255, 0.4);
+      box-shadow: 0 30px 50px -20px #1a2b50, 0 0 0 1px rgba(100, 160, 255, 0.3);
+      transform: translateY(-6px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-content {
+      max-width: 900px;
+    }
+    .hero-name {
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px) rotate(1deg);
+      animation: floatWord 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      background: linear-gradient(125deg, #ffffff, #b5d0ff, #cbb2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-name span:nth-child(1) { animation-delay: 0.1s; }
+    .hero-name span:nth-child(2) { animation-delay: 0.25s; }
+    .hero-tagline {
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: #bac8e6;
+      margin: 1.5rem 0 2rem;
+      border-left: 3px solid #5f8aff;
+      padding-left: 1.5rem;
+      opacity: 0;
+      animation: fadeSlide 0.8s ease 0.6s forwards;
+    }
+    @keyframes floatWord {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0) rotate(0); }
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateX(-30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===== ABOUT (animated cards) ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .about-bio {
+      font-size: 1.2rem;
+      color: #cbd5f0;
+      background: rgba(10, 15, 25, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .timeline-card {
+      background: rgba(25, 35, 60, 0.35);
+      backdrop-filter: blur(10px);
+      padding: 1.8rem;
+      border-radius: 28px;
+      border-left: 4px solid #4f8eff;
+      transition: 0.2s;
+    }
+    .timeline-card .year {
+      color: #93b4ff;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* ===== SKILLS (animated progress or cards) ===== */
+    .skills-category {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .skill-item {
+      background: rgba(40, 50, 80, 0.3);
+      backdrop-filter: blur(6px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .skill-item i {
+      color: #7ea5ff;
+    }
+    .skill-item:hover {
+      border-color: #7ea5ff;
+      background: rgba(60, 90, 150, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* ===== PROJECT CARDS ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      padding: 2rem;
+      border-radius: 30px;
+      background: rgba(20, 28, 45, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .project-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-tag {
+      color: #7d9eff;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.1rem;
+    }
+
+    /* ===== TOOLS & SOFTWARE (icon badges) ===== */
+    .tools-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+    .tool-badge {
+      background: rgba(30, 35, 55, 0.5);
+      backdrop-filter: blur(5px);
+      width: 100px;
+      height: 100px;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.2s;
+    }
+    .tool-badge i {
+      font-size: 2.5rem;
+      color: #b3ccff;
+    }
+    .tool-badge span {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* ===== NEW PHOTO SECTION (snapshot gallery) ===== */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .photo-card {
+      padding: 1.8rem 1.8rem 2.2rem;
+      border-radius: 38px;
+      background: rgba(18, 28, 45, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .photo-card:hover {
+      border-color: rgba(130, 180, 255, 0.4);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 50px -18px #4a6c9e;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #202a42, #0e172c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1.2rem 0 1rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    .photo-placeholder i {
+      font-size: 3.8rem;
+      color: rgba(170, 200, 255, 0.3);
+      transition: 0.2s;
+    }
+
+    .photo-card:hover .photo-placeholder i {
+      color: #b0d0ff;
+      text-shadow: 0 0 18px #5f8aff;
+    }
+
+    .photo-card p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #ccdafe;
+      letter-spacing: 0.03rem;
+      margin-top: 0.5rem;
+    }
+
+    .photo-icon-head {
+      font-size: 2rem;
+      color: #6f9aff;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ===== CONTACT FORM (UI only) ===== */
+    .contact-form {
+      max-width: 600px;
+      margin: 2rem auto 0;
+      background: rgba(15, 20, 35, 0.6);
+      backdrop-filter: blur(16px);
+      padding: 2.5rem;
+      border-radius: 48px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid #2a324a;
+      border-radius: 40px;
+      padding: 1rem 1.5rem;
+      color: white;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #5f8aff;
+      box-shadow: 0 0 0 3px rgba(95,138,255,0.2);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #6a7894;
+      border-top: 1px solid rgba(255,255,255,0.02);
+    }
+
+    /* ===== SCROLL REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.1, 1), transform 0.8s cubic-bezier(0.2, 0.9, 0.1, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== BACKGROUND SHAPES (parallax) ===== */
+    .shape {
+      position: absolute;
+      background: rgba(100, 150, 255, 0.1);
+      filter: blur(60px);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .shape-1 {
+      width: 400px;
+      height: 400px;
+      top: 15%;
+      left: -5%;
+      background: #393d8c;
+    }
+    .shape-2 {
+      width: 550px;
+      height: 550px;
+      bottom: 5%;
+      right: 0;
+      background: #3b2a66;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      h2 { font-size: 2.2rem; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 550px) {
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- loading intro overlay -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader-content">
+      <div class="loader-name">GM RABBY</div>
+      <div class="loader-sub">INTERACTIVE PORTFOLIO</div>
+    </div>
+  </div>
+
+  <!-- cursor glow (mouse follower) -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- floating background shapes (parallax) -->
+  <div class="shape shape-1" id="shape1"></div>
+  <div class="shape shape-2" id="shape2"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1 class="hero-name">
+          <span>Gm</span> <span>Rabby</span>
+        </h1>
+        <div class="hero-tagline">Cashier at Unimart · United Group<br>crafting digital frontiers</div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" id="contactBtn">Contact me <i class="fas fa-paper-plane" style="margin-left: 8px;"></i></a>
+          <a href="#projects" class="btn btn-outline">Projects <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container">
+        <h2 class="reveal">about / timeline</h2>
+        <div class="about-grid">
+          <div class="about-bio glass-card reveal">
+            <p style="font-size: 1.6rem; font-weight: 300; margin-bottom: 1rem;">⚡</p>
+            <p><strong>Gm Rabby</strong> — cashier at Unimart (United Group) with a soul for software & web creation. Self-taught, detail-obsessed, and bridging the gap between retail logic and digital experience.</p>
+            <p style="margin-top: 1.5rem;"><i class="fas fa-map-pin" style="color:#7d9eff;"></i> based everywhere • invisible architect</p>
+          </div>
+          <div class="timeline-card glass-card reveal">
+            <div class="year">2024 — present</div>
+            <h3>Cashier, Unimart</h3>
+            <p>frontline of customer experience, process optimization.</p>
+            <div style="margin: 1.5rem 0;"></div>
+            <div class="year">2023 — 2024</div>
+            <h3>Freelance web artisan</h3>
+            <p>built 10+ experimental interfaces, interactive prototypes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION (animated cards) -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="reveal">skills & domains</h2>
+        <div class="skills-category">
+          <div class="skill-item reveal"><i class="fas fa-code"></i> HTML/CSS/JS</div>
+          <div class="skill-item reveal"><i class="fas fa-laptop"></i> React (learning)</div>
+          <div class="skill-item reveal"><i class="fas fa-paint-brush"></i> UI design</div>
+          <div class="skill-item reveal"><i class="fas fa-database"></i> SQL / firebase</div>
+          <div class="skill-item reveal"><i class="fab fa-figma"></i> Figma</div>
+          <div class="skill-item reveal"><i class="fas fa-mobile-alt"></i> responsive</div>
+          <div class="skill-item reveal"><i class="fas fa-crown"></i> software logic</div>
+        </div>
+        <div style="margin-top: 3rem;">
+          <h3 class="reveal" style="font-weight: 300;">core : software & website engineering</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / EXPERIENCE -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="reveal">featured projects</h2>
+        <div class="projects-grid">
+          <div class="project-card glass-card reveal">
+            <span class="project-tag">AI / tool</span>
+            <h3>Neural interface</h3>
+            <p>motion UI prototype with canvas</p>
+          </div>
+          <div class="project-card glass-card reveal">
+            <span class="project-tag">e‑commerce</span>
+            <h3>Unimart flow</h3>
+            <p>cashier dashboard concept</p>
+          </div>
+          <div class="project-card glass-card reveal">
+            <span class="project-tag">design system</span>
+            <h3>Glassmorphism kit</h3>
+            <p>futuristic UI components</p>
+          </div>
+        </div>
+        <!-- small modal-like effect on hover (no actual modal, but elegance) -->
+      </div>
+    </section>
+
+    <!-- TOOLS & SOFTWARE (badges) -->
+    <section id="tools">
+      <div class="container">
+        <h2 class="reveal">tools & software</h2>
+        <div class="tools-cloud">
+          <div class="tool-badge reveal"><i class="fab fa-figma"></i><span>Figma</span></div>
+          <div class="tool-badge reveal"><i class="fas fa-code"></i><span>VS Code</span></div>
+          <div class="tool-badge reveal"><i class="fab fa-git-alt"></i><span>Git</span></div>
+          <div class="tool-badge reveal"><i class="fas fa-cubes"></i><span>Blender</span></div>
+          <div class="tool-badge reveal"><i class="fas fa-pencil-ruler"></i><span>Adobe XD</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEW PHOTO SECTION (snapshots / moments) ===== -->
+    <section id="photos">
+      <div class="container">
+        <h2 class="reveal">photo moments</h2>
+        <div class="photo-grid">
+          <!-- photo card 1 -->
+          <div class="photo-card glass-card reveal">
+            <div class="photo-icon-head"><i class="fas fa-camera-retro"></i></div>
+            <div class="photo-placeholder">
+              <i class="fas fa-image"></i>
+            </div>
+            <p>workspace aura</p>
+          </div>
+          <!-- photo card 2 -->
+          <div class="photo-card glass-card reveal">
+            <div class="photo-icon-head"><i class="fas fa-camera-retro"></i></div>
+            <div class="photo-placeholder">
+              <i class="fas fa-robot"></i>
+            </div>
+            <p>neural selfie</p>
+          </div>
+          <!-- photo card 3 -->
+          <div class="photo-card glass-card reveal">
+            <div class="photo-icon-head"><i class="fas fa-camera-retro"></i></div>
+            <div class="photo-placeholder">
+              <i class="fas fa-city"></i>
+            </div>
+            <p>night shift</p>
+          </div>
+          <!-- photo card 4 (extra to show more) -->
+          <div class="photo-card glass-card reveal">
+            <div class="photo-icon-head"><i class="fas fa-camera-retro"></i></div>
+            <div class="photo-placeholder">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <p>code & cashier</p>
+          </div>
+          <!-- photo card 5 -->
+          <div class="photo-card glass-card reveal">
+            <div class="photo-icon-head"><i class="fas fa-camera-retro"></i></div>
+            <div class="photo-placeholder">
+              <i class="fas fa-mug-hot"></i>
+            </div>
+            <p>4am coffee</p>
+          </div>
+          <!-- photo card 6 -->
+          <div class="photo-card glass-card reveal">
+            <div class="photo-icon-head"><i class="fas fa-camera-retro"></i></div>
+            <div class="photo-placeholder">
+              <i class="fas fa-headphones-alt"></i>
+            </div>
+            <p>coding session</p>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #8d9fc9; font-weight: 300; letter-spacing: 0.05rem;">
+          <i class="fas fa-arrow-down" style="opacity: 0.6;"></i> snapshots from the unseen
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION (animated form UI) -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="reveal">connect</h2>
+        <div class="contact-form reveal">
+          <div style="margin-bottom: 2rem; color: #b6c8ff;">
+            <p><i class="fas fa-envelope"></i> gmrabby0774@gmail.com</p>
+            <p><i class="fas fa-phone-alt"></i> 01540194838</p>
+          </div>
+          <form action="#" method="post">
+            <div class="form-group">
+              <input type="text" placeholder="your name" />
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="email" />
+            </div>
+            <div class="form-group">
+              <textarea rows="3" placeholder="message..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="button" style="width:100%;" id="rippleBtn">send message <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>© Gm Rabby — designed with intent, motion, and a futuristic soul</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // script.js – premium interactions, loading, scroll reveal, ripple, parallax
+    (function() {
+      'use strict';
+
+      // ---------- LOADING INTRO ----------
+      window.addEventListener('load', function() {
+        const loader = document.getElementById('loader');
+        setTimeout(() => {
+          loader.classList.add('hidden');
+        }, 1500); // show at least 1.5s for elegance
+      });
+
+      // ---------- CUSTOM CURSOR GLOW (soft follow) ----------
+      const cursor = document.getElementById('cursorGlow');
+      document.addEventListener('mousemove', (e) => {
+        requestAnimationFrame(() => {
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+        });
+      });
+
+      // ---------- BUTTON RIPPLE EFFECT (premium micro-interaction) ----------
+      const buttons = document.querySelectorAll('.btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const rect = btn.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          ripple.className = 'ripple-effect';
+          ripple.style.left = e.clientX - rect.left + 'px';
+          ripple.style.top = e.clientY - rect.top + 'px';
+          ripple.style.width = ripple.style.height = Math.min(rect.width, rect.height) * 0.8 + 'px';
+          btn.style.overflow = 'hidden';
+          btn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 800);
+        });
+      });
+
+      // ---------- SCROLL REVEAL (intersection observer) ----------
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          } else {
+            // optional: remove class if you want repeat animation – we keep visible
+            // entry.target.classList.remove('visible'); // (uncomment for repeat)
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+
+      revealElements.forEach(el => observer.observe(el));
+
+      // ---------- PARALLAX SHAPES (subtle scroll effect) ----------
+      const shape1 = document.getElementById('shape1');
+      const shape2 = document.getElementById('shape2');
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        // move shapes at different speeds
+        if (shape1) shape1.style.transform = `translateY(${scrollY * 0.1}px) translateX(${scrollY * 0.03}px)`;
+        if (shape2) shape2.style.transform = `translateY(${scrollY * -0.08}px) translateX(${scrollY * -0.02}px)`;
+      });
+
+      // ---------- ADDITIONAL HOVER MICRO (already in CSS, but enforce on cards) ----------
+      // Ensure project cards have glass-card class — they do
+
+      // ---------- SMOOTH PAGE TRANSITION (via loader, already) ----------
+      // also we can add a small transition when internal links clicked
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // ---------- SPARKLE ON HOVER FOR TOOL BADGES (tiny effect) ----------
+      const badges = document.querySelectorAll('.tool-badge');
+      badges.forEach(b => {
+        b.addEventListener('mouseenter', () => {
+          b.style.transition = '0.15s';
+          b.style.boxShadow = '0 0 25px #6a8cff, inset 0 0 10px #ffffff40';
+        });
+        b.addEventListener('mouseleave', () => {
+          b.style.boxShadow = 'none';
+        });
+      });
+
+      // ---------- GLASS CARD PARALLAX TILT (optional micro) ----------
+      // we can add a very subtle tilt on mousemove for hero? not necessary for brevity, but premium
+
+    })();
+  </script>
+
+  <!-- small note: inline styles and script are separated, but kept in one file for demonstration. 
+       code fully vanilla, no jquery, no frameworks – pure luxury. -->
+</body>
+</html>
